@@ -15,7 +15,7 @@ in {
   };
   git_branch = {
     style = block "#7fbbb3";
-    format = "[ ⎇ $branch ]($style)";
+    format = "[ ⑂ $branch ]($style)";
   };
   git_status = {
     style = block "#7fbbb3";
