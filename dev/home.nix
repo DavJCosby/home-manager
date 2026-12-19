@@ -4,6 +4,8 @@
   home.homeDirectory = builtins.getEnv "HOME";
   home.stateVersion = "26.05";
   programs.home-manager.enable = true;
+  home.packages = [ pkgs.just ];
+  programs.direnv.enable = true;
 
   programs.bat = {
     enable = true;
@@ -28,5 +30,6 @@
     export PATH="$HOME/.nix-profile/bin:$PATH"
     source ${./aliases.zsh}
     eval "$(${pkgs.starship}/bin/starship init zsh)"
+    eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
   '';
 }
