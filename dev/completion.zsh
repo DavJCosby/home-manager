@@ -33,6 +33,16 @@ source "$HOME/.nix-profile/share/fzf-tab/fzf-tab.plugin.zsh"
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#859289'
 source "$HOME/.nix-profile/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+# The plugin cancels the previous async worker on each edit.
+_zsh_autosuggest_strategy_paused_history() {
+  (( ${#1} >= 4 )) || return 0
+  # zselect measures time in hundredths of a second.
+  zmodload zsh/zselect
+  zselect -t 50 || true
+  _zsh_autosuggest_strategy_history "$1"
+}
+ZSH_AUTOSUGGEST_STRATEGY=(paused_history)
+
 source "$HOME/.nix-profile/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 # Everforest Dark Hard. Zoxide implements cd as a function.
 () {
