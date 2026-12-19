@@ -20,7 +20,7 @@ in {
     truncation_symbol = "";
   };
   git_branch = {
-    style = block "#7fbbb3";
+    style = block "#d699b6";
     format = "[ ⑂ $branch ]($style)";
   };
   git_status = {
