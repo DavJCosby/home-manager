@@ -4,7 +4,10 @@
   home.homeDirectory = builtins.getEnv "HOME";
   home.stateVersion = "26.05";
   programs.home-manager.enable = true;
-  home.packages = [ pkgs.just ];
+  home.packages = with pkgs; [
+    just fzf zsh-fzf-tab zsh-autosuggestions zsh-completions zoxide
+    zsh-syntax-highlighting fd eza ripgrep delta
+  ];
   programs.direnv.enable = true;
 
   programs.bat = {
@@ -31,5 +34,6 @@
     source ${./aliases.zsh}
     eval "$(${pkgs.starship}/bin/starship init zsh)"
     eval "$(${pkgs.direnv}/bin/direnv hook zsh)"
+    source ${./completion.zsh}
   '';
 }
