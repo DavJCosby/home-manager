@@ -19,7 +19,7 @@
     settings.gui.theme = {
       activeBorderColor = [ "#a7c080" "bold" ];
       inactiveBorderColor = [ "#859289" ];
-      selectedLineBgColor = [ "#475258" ];
+      selectedLineBgColor = [ "#414b50" ];
       optionsTextColor = [ "#7fbbb3" ];
       unstagedChangesColor = [ "#e67e80" ];
     };

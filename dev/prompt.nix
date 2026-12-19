@@ -1,5 +1,5 @@
 let
-  block = color: "bold fg:#2d353b bg:${color}";
+  block = color: "bold fg:#272e33 bg:${color}";
   runtime = name: {
     style = block "#dbbc7f";
     format = "[ ${name} $version ]($style)";
