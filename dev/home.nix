@@ -8,7 +8,12 @@
     just fzf zsh-fzf-tab zsh-autosuggestions zsh-completions zoxide
     zsh-syntax-highlighting fd eza ripgrep delta
   ];
-  programs.direnv.enable = true;
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+    enableZshIntegration = false;
+  };
 
   programs.bat = {
     enable = true;
