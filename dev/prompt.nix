@@ -9,7 +9,7 @@ in {
   format = "$directory$git_branch$git_status$nodejs$python$rust$golang$java$ruby$cmd_duration$status$character";
   directory = {
     style = block "#a7c080";
-    format = "[ 📁 $path$read_only ]($style)";
+    format = "[ $path$read_only ]($style)";
     truncate_to_repo = false;
     truncation_length = 4;
   };
