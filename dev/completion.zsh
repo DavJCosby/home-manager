@@ -65,3 +65,17 @@ ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#e67e80'
 
 # Clear eza's built-in ANSI file-type colors before setting true-color values.
 export EZA_COLORS='reset:di=38;2;127;187;179:ex=38;2;167;192;128:ln=38;2;131;192;146:or=38;2;230;126;128:*.md=38;2;219;188;127'
+
+# Starship counts ~ as a component. Restore it only when it was truncated.
+_dev_path_prefix() {
+  unset DEV_PATH_PREFIX
+  case "$PWD" in
+    "$HOME"/*/*/*) export DEV_PATH_PREFIX='~/.../' ;;
+    "$HOME"/*/*)   export DEV_PATH_PREFIX='~/' ;;
+    "$HOME"|"$HOME"/*) ;;
+    /*/*/*) export DEV_PATH_PREFIX='/.../' ;;
+  esac
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _dev_path_prefix
+_dev_path_prefix
