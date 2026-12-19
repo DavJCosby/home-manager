@@ -41,6 +41,7 @@
     enable = true;
     nix-direnv.enable = true;
     enableZshIntegration = false;
+    silent = true;
   };
 
   programs.bat = {
