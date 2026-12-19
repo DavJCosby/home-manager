@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if ! command -v nix >/dev/null; then
+  echo 'Install Nix and reopen your terminal first.' >&2
+  exit 1
+fi
+export USER="$(id -un)"
+profile="$(nix --extra-experimental-features 'nix-command flakes' build --impure --no-link --print-out-paths .#homeConfigurations.default.activationPackage)"
+"$profile/activate"
+rc="${ZDOTDIR:-$HOME}/.zshrc"
+hook='[[ -r "$HOME/.config/dev-shell/init.zsh" ]] && source "$HOME/.config/dev-shell/init.zsh"'
+if ! grep -Fqx "$hook" "$rc" 2>/dev/null; then
+  if [[ -f "$rc" ]]; then
+    cp -p "$rc" "$rc.before-dev-shell.$(date +%Y%m%d%H%M%S)"
+  fi
+  printf '\n%s\n' "$hook" >> "$rc"
+fi
+echo "Open a new Zsh session to use the updated setup."

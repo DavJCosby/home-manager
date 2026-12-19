@@ -41,6 +41,11 @@
         };
       };
 
+      homeConfigurations.default = self.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${builtins.currentSystem};
+        modules = [ ./dev/home.nix ];
+      };
+
       lib = import ./lib { inherit (nixpkgs) lib; };
     }
     // (
