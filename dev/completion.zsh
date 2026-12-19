@@ -17,7 +17,7 @@ compdef _cd cd
 export FZF_DEFAULT_OPTS='--layout=reverse --height=60% --border --color=fg:#d3c6aa,bg:#2d353b,fg+:#a7c080,bg+:#475258,hl:#e67e80,hl+:#dbbc7f,prompt:#a7c080,pointer:#7fbbb3,info:#d699b6'
 export FZF_CTRL_T_COMMAND='fd --hidden --exclude .git'
 export FZF_ALT_C_COMMAND='fd --type d --hidden --exclude .git'
-[[ -o zle ]] && source "$HOME/.nix-profile/share/fzf/key-bindings.zsh"
+[[ -t 0 && -o zle ]] && source "$HOME/.nix-profile/share/fzf/key-bindings.zsh"
 zstyle ':fzf-tab:*' use-fzf-default-opts yes
 zstyle ':fzf-tab:*' fzf-flags '--preview-window=right:50%:wrap'
 zstyle ':fzf-tab:*' fzf-preview '
